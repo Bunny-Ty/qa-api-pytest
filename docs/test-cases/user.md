@@ -17,7 +17,7 @@
 | 11 | TC-USER-11 | POST /users/login | Wrong password | Created customer | 401, no token | Security | Yes | - |
 | 12 | TC-USER-12 | POST /users/login | Unknown email | Random example.com email | 401, same message as wrong password | Security | Yes | - |
 | 13 | TC-USER-13 | POST /users/login | Missing fields | Empty body | 401 or 422, no 5xx | Negative | Yes | - |
-| 14 | TC-USER-14 | GET /users/me | Current user | Customer token | 200, own data | Positive | Yes | - |
+| 14 | TC-USER-14 | GET /users/me | Current user | Customer token | 200, own data | Positive | Yes | FND-01 |
 | 15 | TC-USER-15 | GET /users/me | Missing or invalid token | No token, malformed token | 401 | Security | Yes | - |
 | 16 | TC-USER-16 | GET /users/refresh | Refresh a token | Customer token | 200, new token works | Positive | Yes | - |
 | 17 | TC-USER-17 | GET /users/refresh | Refresh without token | No token | 401 | Security | Yes | - |

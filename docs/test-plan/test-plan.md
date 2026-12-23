@@ -112,4 +112,6 @@ Confirmed defects are numbered FND-01, FND-02 and so on. Severity is proposed by
 
 ## 10. Confirmed findings
 
-None yet.
+| ID | Endpoint | Finding | Severity |
+|---|---|---|---|
+| FND-01 | GET /users/me | A customer registered with only the required fields gets `null` for `address.street`, `address.city`, `address.country` and `dob`, but the response schema declares them as `string`. | Minor |
