@@ -31,4 +31,4 @@
 | 25 | TC-BRAND-25 | GET /brands/search | Search with no match | q: random text | 200, empty array | Negative | Yes | - |
 | 26 | TC-BRAND-26 | QUERY /brands/search | Search with a JSON body | {"q": "..."} | 200, same result as GET | Positive | Yes | - |
 | 27 | TC-BRAND-27 | QUERY /brands/search | Wrong media type | Content-Type: text/plain | 415 | Negative | Yes | - |
-| 28 | TC-BRAND-28 | QUERY /brands/search | Body without q | {} | 422, no 5xx | Negative | Yes | - |
+| 28 | TC-BRAND-28 | QUERY /brands/search | Body without q | {} | 422, no 5xx | Negative | Yes | FND-02 |

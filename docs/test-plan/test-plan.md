@@ -114,4 +114,21 @@ Confirmed defects are numbered FND-01, FND-02 and so on. Severity is proposed by
 
 | ID | Endpoint | Finding | Severity |
 |---|---|---|---|
-| FND-01 | GET /users/me | A customer registered with only the required fields gets `null` for `address.street`, `address.city`, `address.country` and `dob`, but the response schema declares them as `string`. | Minor |
+| FND-01 | GET /users/me, GET /users/{userId} | A customer registered with only the required fields gets `null` for `address.street`, `address.city`, `address.country` and `dob`, but the response schema declares them as `string`. | Minor |
+| FND-02 | QUERY /brands/search | The body field `q` is documented as required, but a request with `{}` returns 200 with every brand instead of being rejected. | Minor |
+| FND-03 | POST /categories | An unknown `parent_id` returns 500 instead of a validation error. | Major |
+| FND-04 | PUT /categories/{categoryId} | A category can be saved as its own parent. After that, GET /categories/tree/{categoryId} returns 500. | Major |
+| FND-05 | QUERY /categories/search | The body field `q` is documented as required, but a request with `{}` returns 200 with every category. | Minor |
+| FND-06 | GET /products | Sorting by an unknown column (`sort=unknown,asc`) returns 500. | Major |
+| FND-07 | POST /products | A created product returns status 201, but the document declares 200. | Minor |
+| FND-08 | POST /products, PUT /products/{productId} | A price of -1 is accepted and saved. POST also accepts a price of 0 (the document declares no minimum). | Major |
+| FND-09 | POST /products | Unknown `brand_id`, `category_id` and `product_image_id` return 500 instead of a validation error. | Major |
+| FND-10 | GET /products/{productId}/related | An unknown product id returns 500 instead of 404. | Major |
+| FND-11 | QUERY /products/search | The body field `q` is documented as required, but a request with `{}` returns 200 with an empty list. | Minor |
+| FND-12 | GET /users/search | A customer can search all users and receives their personal data (email, phone, date of birth, address). | Major |
+| FND-13 | PATCH /users/{userId} | Changing the email to one already in use returns 403 with the raw SQL error, including database details. | Major |
+| FND-14 | GET /users/refresh | A request without a token returns 500 instead of 401. | Major |
+| FND-15 | POST /users/register | An email without `@` is accepted. | Major |
+| FND-16 | POST /users/register | A date of birth of 76 years ago is accepted, although the document sets an upper limit of 75. | Major |
+| FND-17 | POST /users/forgot-password | An unknown email returns 422 and a known one returns 200, so registered emails can be discovered. | Minor |
+| FND-18 | PUT /users/{userId} | Address street, city and country are required, although the document marks none of them as required. | Minor |
