@@ -132,3 +132,35 @@ Confirmed defects are numbered FND-01, FND-02 and so on. Severity is proposed by
 | FND-16 | POST /users/register | A date of birth of 76 years ago is accepted, although the document sets an upper limit of 75. | Major |
 | FND-17 | POST /users/forgot-password | An unknown email returns 422 and a known one returns 200, so registered emails can be discovered. | Minor |
 | FND-18 | PUT /users/{userId} | Address street, city and country are required, although the document marks none of them as required. | Minor |
+| FND-19 | PUT /carts/{cartId}/product/quantity | The response is `{"result": "item added or updated"}`, but the document describes a `success` flag. | Minor |
+| FND-20 | PUT /carts/{cartId}/product/quantity | For a product that is not in the cart, the response reports success although nothing changes. | Minor |
+| FND-21 | DELETE /carts/{cartId}/product/{productId} | Removing a product that is not in the cart returns 204 instead of 404. | Minor |
+| FND-22 | POST /invoices, POST /invoices/guest | A created invoice returns status 201, but the document declares 200. | Minor |
+| FND-23 | POST /invoices | An invoice is created when `billing_state` or `billing_postal_code` is left out. | Major |
+| FND-24 | POST /invoices | Invalid payment details are accepted: bank account number `abc!@#`, card number `123`, expiry date `13/2020` and CVV `1`. | Major |
+| FND-25 | POST /invoices | Instalment counts of `0`, `5` and `abc` are accepted. | Major |
+| FND-26 | POST /invoices | An unknown cart id returns 404 but an invoice is still saved. An empty cart creates an invoice with a total of 0. | Major |
+| FND-27 | PUT /invoices/{invoiceId}/status | Setting the status an invoice already has returns 404 "Invoice not found". | Minor |
+| FND-28 | PUT /invoices/{invoiceId}/status | A customer can change the status of an invoice. | Major |
+| FND-29 | GET /invoices/{invoice_number}/download-pdf-status | A new invoice returns 400 with status `NOT_INITIATED`, which is not a documented value. | Minor |
+| FND-30 | GET /invoices/{invoice_number}/download-pdf-status | An unknown invoice number returns 400 instead of 404. | Minor |
+| FND-31 | GET /invoices/{invoice_number}/download-pdf | A customer can download the PDF of another customer's invoice. | Major |
+| FND-32 | QUERY /invoices/search | A request with `{}` returns 200 with an empty list instead of being rejected. | Minor |
+| FND-33 | POST /messages | The created message is returned instead of the documented `success` flag. | Minor |
+| FND-34 | POST /messages | A guest message without an email returns 500 with the server stack trace. | Major |
+| FND-35 | POST /messages | A name of 120 characters, which is the documented limit, returns 500. | Major |
+| FND-36 | GET /messages/{messageId} | An unknown message, or another customer's message, returns 200 with an empty list instead of 404. | Minor |
+| FND-37 | POST /messages/{messageId}/attach-file | Attaching a file to an unknown message reports success. | Minor |
+| FND-38 | POST /messages/{messageId}/reply | A reply returns 201 without the user object, but the document declares 200 with the user. | Minor |
+| FND-39 | POST /messages/{messageId}/reply | A customer can reply to another customer's message. | Major |
+| FND-40 | PUT /messages/{messageId}/status | The documented status `ON_HOLD` is rejected with 422. | Minor |
+| FND-41 | PUT /messages/{messageId}/status | A customer can change the status of a message. | Major |
+| FND-42 | POST /favorites | Adding a favorite returns status 201, but the document declares 200. | Minor |
+| FND-43 | GET /favorites/{favoriteId} | A customer can read another customer's favorite. | Major |
+| FND-44 | DELETE /favorites/{favoriteId} | Deleting an unknown favorite, or another customer's favorite, returns 204 although nothing is removed. | Minor |
+| FND-45 | POST /products/{productId}/specs | A customer can add a spec to a product. | Major |
+| FND-46 | PUT /products/{productId}/specs/{specId} | A customer can change a product spec. | Major |
+| FND-47 | DELETE /products/{productId}/specs/{specId} | A customer can delete a product spec. | Major |
+| FND-48 | GET /reports/total-sales-of-years | A non-numeric `years` value returns 500 with the server stack trace. | Major |
+| FND-49 | POST /payment/check | An unknown payment method, or an empty body, is reported as a successful payment. | Minor |
+| FND-50 | POST /payment/check | Instalment counts of `0` and `5` are reported as a successful payment. | Minor |

@@ -17,12 +17,12 @@
 | 11 | TC-CART-11 | GET /carts/{cartId} | Get a cart with items | Cart with two products | 200, both products with correct quantities | Positive | Yes | - |
 | 12 | TC-CART-12 | GET /carts/{cartId} | Cart matches the strict contract | Cart with one product | Id, product ids and quantities present with correct types | Schema | Yes | - |
 | 13 | TC-CART-13 | GET /carts/{cartId} | Get an unknown cart | Random id | 404 with message | Negative | Yes | - |
-| 14 | TC-CART-14 | PUT /carts/{cartId}/product/quantity | Change a quantity | quantity: 5 | 200, success true, quantity is 5 | Positive | Yes | - |
+| 14 | TC-CART-14 | PUT /carts/{cartId}/product/quantity | Change a quantity | quantity: 5 | 200, success true, quantity is 5 | Positive | Yes | FND-19 |
 | 15 | TC-CART-15 | PUT /carts/{cartId}/product/quantity | Zero or negative quantity | quantity: 0, -1 | 422, quantity unchanged | Boundary | Yes | - |
-| 16 | TC-CART-16 | PUT /carts/{cartId}/product/quantity | Product not in the cart | Id of another product | 404 or 422, cart unchanged | Negative | Yes | - |
+| 16 | TC-CART-16 | PUT /carts/{cartId}/product/quantity | Product not in the cart | Id of another product | 404 or 422, cart unchanged | Negative | Yes | FND-20 |
 | 17 | TC-CART-17 | PUT /carts/{cartId}/product/quantity | Unknown cart | Random cart id | 404 | Negative | Yes | - |
 | 18 | TC-CART-18 | DELETE /carts/{cartId}/product/{productId} | Remove a product | Product in the cart | 204, product no longer listed, others kept | Positive | Yes | - |
-| 19 | TC-CART-19 | DELETE /carts/{cartId}/product/{productId} | Remove a product not in the cart | Id of another product | 404, cart unchanged | Negative | Yes | - |
+| 19 | TC-CART-19 | DELETE /carts/{cartId}/product/{productId} | Remove a product not in the cart | Id of another product | 404, cart unchanged | Negative | Yes | FND-21 |
 | 20 | TC-CART-20 | DELETE /carts/{cartId}/product/{productId} | Unknown cart | Random cart id | 404 | Negative | Yes | - |
 | 21 | TC-CART-21 | DELETE /carts/{cartId} | Delete a cart | Existing cart | 204, GET returns 404 | Positive | Yes | - |
 | 22 | TC-CART-22 | DELETE /carts/{cartId} | Delete the same cart twice | Deleted cart id | 404, no 5xx | Negative | Yes | - |
