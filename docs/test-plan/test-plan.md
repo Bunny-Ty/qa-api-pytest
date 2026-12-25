@@ -164,3 +164,8 @@ Confirmed defects are numbered FND-01, FND-02 and so on. Severity is proposed by
 | FND-48 | GET /reports/total-sales-of-years | A non-numeric `years` value returns 500 with the server stack trace. | Major |
 | FND-49 | POST /payment/check | An unknown payment method, or an empty body, is reported as a successful payment. | Minor |
 | FND-50 | POST /payment/check | Instalment counts of `0` and `5` are reported as a successful payment. | Minor |
+| FND-51 | POST /brands | A list sent as `name` returns 500 with the server stack trace. | Major |
+| FND-52 | POST /messages | A list sent as `message` returns 500 with the server stack trace. | Major |
+| FND-53 | POST /invoices | Text sent as `payment_details` returns 500 with the server stack trace. | Major |
+| FND-54 | PATCH /users/{userId} | An email without `@` is saved. | Major |
+ 

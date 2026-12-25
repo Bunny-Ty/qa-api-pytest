@@ -1,6 +1,6 @@
 # Test Cases
 
-316 test cases for 88 operations, grouped by API area. Expected results describe what the API **should** do (specification and common REST conventions), not verified behaviour.
+352 test cases for 88 operations, grouped by API area. Expected results describe what the API **should** do (specification and common REST conventions), not verified behaviour.
 
 | File | Area | Operations | Test cases | ID prefix |
 |---|---|---|---|---|
@@ -15,4 +15,5 @@
 | [product-spec.md](product-spec.md) | Product Spec | 6 | 20 | TC-SPEC |
 | [report.md](report.md) | Report | 7 | 27 | TC-REP |
 | [other.md](other.md) | Payment, Postcode, Image, Stream | 4 | 21 | TC-PAY, TC-POST, TC-IMG, TC-SSE |
-| **Total** | | **88** | **316** | |
+| [validation.md](validation.md) | Invalid input across areas | 17 (counted above) | 36 | TC-VAL |
+| **Total** | | **88** | **352** | |
