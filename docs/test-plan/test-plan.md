@@ -7,7 +7,7 @@
 | Application under test | Toolshop API 5.0.0 (testsmith-io/practice-software-testing, sprint5) |
 | Specification | OpenAPI 3.2.0, served by the local application |
 | Tools | Python 3.14, pytest, requests |
-| Status | Draft |
+| Status | Completed |
 
 ## 1. Objectives
 
