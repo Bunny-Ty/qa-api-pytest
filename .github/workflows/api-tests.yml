@@ -1,0 +1,109 @@
+name: API tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-tests
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SPRINT: sprint5
+      DISABLE_LOGGING: "true"
+      COMPOSE_FILE: ${{ github.workspace }}/toolshop/docker-compose.prod.yml
+      TOOLSHOP_ADMIN_EMAIL: ${{ secrets.TOOLSHOP_ADMIN_EMAIL }}
+      TOOLSHOP_ADMIN_PASSWORD: ${{ secrets.TOOLSHOP_ADMIN_PASSWORD }}
+      TOOLSHOP_PDF_COMMAND: >-
+        docker compose exec -T laravel-api sh -c "php artisan queue:clear --force;
+        php artisan invoice:generate; php artisan queue:work --stop-when-empty"
+      TOOLSHOP_CACHE_COMMAND: docker compose exec -T laravel-api php artisan cache:clear
+    outputs:
+      has_report: ${{ steps.report.outputs.exists }}
+    steps:
+      - name: Check out tests
+        uses: actions/checkout@v7
+
+      - name: Check out Toolshop
+        uses: actions/checkout@v7
+        with:
+          repository: testsmith-io/practice-software-testing
+          ref: 296d0fb21366e36fa8feab0b1f1c6127ca1fe004
+          path: toolshop
+
+      - name: Check admin secrets
+        run: |
+          if [ -z "$TOOLSHOP_ADMIN_EMAIL" ] || [ -z "$TOOLSHOP_ADMIN_PASSWORD" ]; then
+            echo "::error::Admin secrets are not set"
+            exit 1
+          fi
+
+      - name: Start Toolshop
+        run: docker compose up -d mariadb laravel-api web
+
+      - name: Seed database
+        run: |
+          for i in $(seq 1 30); do
+            docker compose exec -T mariadb mysqladmin ping -h localhost -uroot -proot --silent && break
+            sleep 2
+          done
+          for i in $(seq 1 10); do
+            docker compose exec -T laravel-api php artisan migrate:fresh --seed --force && break
+            [ "$i" = 10 ] && exit 1
+            sleep 5
+          done
+          docker compose exec -T laravel-api sh -c "php artisan invoice:remove && php artisan queue:clear --force && php artisan cache:clear"
+
+      - name: Wait for API
+        run: curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8091/status
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest --tb=short --html=report/index.html --self-contained-html
+
+      - name: Check report
+        id: report
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f report/index.html ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload report
+        if: ${{ !cancelled() && steps.report.outputs.exists == 'true' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: report
+
+      - name: Show application logs on failure
+        if: failure()
+        run: docker compose logs --tail=100 laravel-api web
+
+  deploy:
+    needs: test
+    if: ${{ !cancelled() && needs.test.outputs.has_report == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
