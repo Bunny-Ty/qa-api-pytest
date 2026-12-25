@@ -46,6 +46,10 @@ jobs:
             exit 1
           fi
 
+      # The Toolshop web image is not built for the runner's CPU, so emulate it.
+      - name: Set up CPU emulation
+        uses: docker/setup-qemu-action@v4
+
       - name: Start Toolshop
         run: docker compose up -d mariadb laravel-api web
 
