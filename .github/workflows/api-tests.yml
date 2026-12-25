@@ -81,7 +81,7 @@ jobs:
       - name: Run tests
         run: pytest --tb=short --alluredir=allure-results
 
-            - name: Build Allure report
+      - name: Build Allure report
         if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
         env:
           ALLURE_NO_ANALYTICS: "1"
