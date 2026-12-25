@@ -81,12 +81,21 @@ jobs:
       - name: Run tests
         run: pytest --tb=short --alluredir=allure-results
 
-      - name: Build Allure report
+            - name: Build Allure report
         if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
         env:
           ALLURE_NO_ANALYTICS: "1"
+          PAGES_URL: https://bunny-ty.github.io/qa-api-pytest
         run: |
           cp report-config/categories.json allure-results/
+          # Each run starts on a clean machine, so take the history from the published report.
+          mkdir -p allure-results/history
+          for name in history history-trend duration-trend categories-trend retry-trend; do
+            curl --fail --silent --location -o "allure-results/history/$name.json" "$PAGES_URL/history/$name.json" || true
+          done
+          printf '{"name":"GitHub Actions","type":"github","buildName":"Run #%s","buildOrder":%s,"buildUrl":"%s","reportUrl":"%s"}\n' \
+            "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$PAGES_URL/" \
+            > allure-results/executor.json
           printf 'Application=Toolshop (local Docker in CI)\nPython=3.14\n' > allure-results/environment.properties
           npx --yes allure-commandline@2.46.2 generate allure-results --clean -o report --report-name "Toolshop API test report"
           sed -i '/googletagmanager/,/<\/body>/{/<\/body>/!d}' report/index.html
