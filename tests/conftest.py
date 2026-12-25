@@ -2,9 +2,18 @@ import os
 import secrets
 import uuid
 
+import allure
 import pytest
 
 from api.client import ApiClient
+
+
+@pytest.fixture(autouse=True)
+def report_area(request):
+    """Group the Allure report by API area instead of one "tests" folder."""
+    area = request.module.__name__.rsplit(".", 1)[-1].removeprefix("test_")
+    allure.dynamic.parent_suite(area.replace("_", " ").capitalize())
+    allure.dynamic.suite("Tests")
 
 
 def new_customer_data():

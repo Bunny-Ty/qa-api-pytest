@@ -1,0 +1,6 @@
+[
+  {"name": "Known defects (expected failures)", "matchedStatuses": ["skipped"], "messageRegex": ".*XFAIL.*"},
+  {"name": "Fixed defects to review", "matchedStatuses": ["failed"], "messageRegex": ".*XPASS.*"},
+  {"name": "Failed tests", "matchedStatuses": ["failed"]},
+  {"name": "Broken tests", "matchedStatuses": ["broken"]}
+]
